@@ -30,7 +30,8 @@ jobs:
         run: |
           set -euo pipefail
           yurt pull playground
-          test "$(yurt run --rm playground python3 -c 'print(6*7)')" = 42
+          test "$(yurt run --name t playground python3 -c 'print(6*7)')" = 42
+          yurt rm -f t
           yurt daemon stop
       - name: Uninstall
         run: |
