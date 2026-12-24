@@ -1,0 +1,39 @@
+name: Formula
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The checkout as the tap, so `yurtos/tap/yurt` is this commit's.
+      - name: Tap this checkout
+        run: |
+          set -euo pipefail
+          brew tap yurtos/tap "$GITHUB_WORKSPACE"
+          cp Formula/yurt.rb "$(brew --repo yurtos/tap)/Formula/yurt.rb"
+      - run: brew style yurtos/tap/yurt
+      - run: brew install yurtos/tap/yurt
+      - run: brew test yurtos/tap/yurt
+      # Homebrew may rewrite or re-sign what it installs: start a sandbox.
+      - name: Run a sandbox
+        run: |
+          set -euo pipefail
+          yurt pull playground
+          test "$(yurt run --rm playground python3 -c 'print(6*7)')" = 42
+          yurt daemon stop
+      - name: Uninstall
+        run: |
+          set -euo pipefail
+          brew uninstall yurt
+          test ! -e "$(brew --prefix)/bin/yurt"
