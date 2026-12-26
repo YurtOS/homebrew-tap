@@ -1,13 +1,15 @@
 # YurtOS Homebrew tap
 
-Homebrew formulae and casks for [Yurt](https://play.yurtos.com),
+The Homebrew formula for [Yurt](https://play.yurtos.com),
 Linux in a sandbox, in the browser or on your machine.
 
-Nothing is published here yet. When it is:
+The `yurt` command line, on macOS with Apple Silicon:
 
 ```sh
-brew install yurtos/tap/yurt          # the yurt command line
-brew install --cask yurtos/tap/yurt   # the macOS desktop app
+brew install yurtos/tap/yurt
+yurt pull playground
+yurt run -it playground
 ```
 
-Until then, try Yurt in your browser: https://play.yurtos.com
+Other ways to install it, and the macOS desktop app:
+https://play.yurtos.com/#install
