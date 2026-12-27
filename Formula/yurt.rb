@@ -1,9 +1,9 @@
 class Yurt < Formula
   desc "Linux sandboxes on WebAssembly, from the command-line"
   homepage "https://play.yurtos.com"
-  url "https://github.com/YurtOS/yurt-playground/releases/download/desktop-playground-2026.12.26-7f31fe0/yurt-aarch64-apple-darwin.tar.xz"
-  version "2026.12.26-7f31fe0"
-  sha256 "affced90cb452835443b8e085be9730b04cef7fe787da4a84d4b249168db4fdc"
+  url "https://github.com/YurtOS/yurt-playground/releases/download/desktop-playground-2026.12.27-0628091/yurt-aarch64-apple-darwin.tar.xz"
+  version "2026.12.27-0628091"
+  sha256 "f11f8fa5751fe4e7bfe14a3a3a120e44bd714a1dc402651ac8243766e56c4f9d"
 
   depends_on arch: :arm64
   depends_on :macos
